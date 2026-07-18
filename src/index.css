@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+    --color-blue-50: hsl(231, 100%, 99%);
+    --color-blue-100: hsl(218, 100%, 97%);
+    --color-blue-200: hsl(206, 94%, 87%);
+    --color-blue-300: hsl(228, 100%, 84%);
+    --color-blue-950: hsl(213, 96%, 18%);
+
+    --color-purple-light: hsl(229, 24%, 87%);
+    --color-purple-dark: hsl(243, 100%, 62%);
+
+    --color-red: hsl(354, 84%, 57%);
+    --color-grey: hsl(231, 11%, 63%);
+    --color-white: hsl(0, 100%, 100%);
+
+    --background-image-sidebar-mobile: url("/bg-sidebar-mobile.svg");
+    --background-image-sidebar-desktop: url("/bg-sidebar-desktop.svg");
+}
+
+body,
+#root {
+    min-height: 100vh;
+    min-width: 100vw;
+    width: 100%;
+    height: 100%;
+    font-family: Ubuntu;
+}
+
+#root {
+    background-color: var(--color-blue-100);
+
+    @media (min-width: 768px) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-blue-950);
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+}
+
+input:-moz-autofill {
+    color: inherit;
+}

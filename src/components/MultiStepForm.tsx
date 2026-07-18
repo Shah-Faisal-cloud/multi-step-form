@@ -1,0 +1,176 @@
+import { useState } from "react";
+import StepOne from "./steps/StepOne";
+import Button from "./ui/Button";
+import type { ErrorValues, FormValues } from "../types/types";
+
+const EMAIL_REGEX = /^[^\s@.]+@[^\s@]+\.[^\s@]+$/;
+
+const steps = [
+  { number: 1, label: "Step 1", title: "Your Info" },
+  { number: 2, label: "Step 2", title: "Select Plan" },
+  { number: 3, label: "Step 3", title: "Add-ons" },
+  { number: 4, label: "Step 4", title: "Summary" },
+];
+
+const MultiStepForm = () => {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [formData, setFormData] = useState<FormValues>({
+    name: "",
+    email: "",
+    phone: "",
+    billingPeriod: "monthly",
+    plan: "arcade",
+    addOns: ["online-service", "larger-storage"],
+  });
+
+  const [errors, setErrors] = useState<ErrorValues>({
+    name: "",
+    email: "",
+    phone: "",
+  });
+
+  function validateInput(name: string, value: string): string {
+    if (value.trim() === "") {
+      return "This field is required";
+    }
+
+    if (name === "email" && !EMAIL_REGEX.test(value)) {
+      return "Invalid email address";
+    }
+
+    return "";
+  }
+
+  function handleInputChange(e: React.ChangeEvent<HTMLInputElement>): void {
+    const { name, value } = e.target as HTMLInputElement & {
+      name: keyof ErrorValues;
+    };
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: "",
+      });
+    }
+  }
+
+  function validateStepOne(): boolean {
+    const nameError = validateInput("name", formData.name);
+    const emailError = validateInput("email", formData.email);
+    const phoneError = validateInput("phone", formData.phone);
+
+    setErrors({
+      name: nameError,
+      email: emailError,
+      phone: phoneError,
+    });
+
+    return !nameError && !emailError && !phoneError;
+  }
+
+  function goToNextStep() {
+    if (currentStep === 1) {
+      const isValid = validateStepOne();
+      if (!isValid) {
+        return;
+      }
+    }
+    setCurrentStep((prev) => prev + 1);
+  }
+
+  function handleSidebarNavigation(clickedStep: number) {
+    if (currentStep === 1 && clickedStep !== 1) {
+      const isValid = validateStepOne()
+      if (!isValid) {
+        return;
+      }
+    }
+    setCurrentStep(clickedStep)
+  }
+
+  return (
+    <main className="w-full flex flex-col gap-y-6 md:flex-row md:gap-x-4 lg:gap-x-8 md:bg-white md:max-w-175 lg:max-w-225 md:p-4 md:rounded-2xl">
+      {/* 1. SIDEBAR CONTAINER */}
+      <div className="w-full aspect-3/1.5 relative bg-sidebar-mobile bg-no-repeat bg-cover bg-center md:w-[30%] md:aspect-auto md:min-h-125 md:bg-sidebar-desktop md:rounded-xl">
+        {/* 2. STEPS LIST */}
+        <ul className="absolute top-1/4 left-1/2 -translate-x-1/2 flex gap-x-4 md:static md:translate-x-0 md:flex-col md:gap-y-6 md:p-8">
+          {steps.map((step) => (
+            <li key={step.number}>
+              <button
+                data-value={step.number}
+                className="flex items-center gap-x-4 cursor-pointer group text-left"
+                onClick={() => handleSidebarNavigation(step.number)}
+              >
+                <span
+                  className={`font-bold size-10 border rounded-full flex justify-center items-center shrink-0 ${
+                    currentStep === step.number
+                      ? "bg-blue-200 text-black border-none"
+                      : "text-blue-50 border-blue-50"
+                  }`}
+                >
+                  {step.number}
+                </span>
+
+                {/* Desktop-only step details */}
+                <div className="hidden md:flex flex-col">
+                  <span className="text-xs text-blue-200 uppercase tracking-wider">
+                    {step.label}
+                  </span>
+                  <strong className="text-sm text-white uppercase tracking-wide">
+                    {step.title}
+                  </strong>
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* 3. FORM CONTENT AREA */}
+      <div className="flex-1 px-4 md:w-[70%] md:px-0 md:py-4">
+        <form
+          action="#"
+          className="h-full flex flex-col justify-between"
+          noValidate
+        >
+          <div className="flex flex-col gap-y-5 md:gap-y-8 bg-white max-md:shadow-lg px-6 py-10 lg:px-16 max-md:rounded-lg max-md:translate-y-[-16%]">
+            <StepOne
+              formData={formData}
+              errors={errors}
+              handleChange={handleInputChange}
+            />
+          </div>
+
+          {/* Bottom Action Bar */}
+          <div className="fixed bottom-0 left-0 w-full bg-white max-md:p-6 md:px-6 lg:px-16 flex items-center border-t border-gray-100 md:static md:bg-transparent md:border-none md:mt-8">
+            {currentStep > 1 && (
+              <Button
+                type="button"
+                text="Go Back"
+                isColoredVariant={false}
+                onClick={() => setCurrentStep((prev) => prev - 1)}
+              />
+            )}
+            {currentStep < 4 && (
+              <Button type="button" text="Continue" isColoredVariant={true} onClick={goToNextStep}/>
+            )}
+            {currentStep === 4 && (
+              <Button
+                type="button"
+                text="Confirm"
+                isColoredVariant={true}
+                className="bg-purple-dark!"
+              />
+            )}
+          </div>
+        </form>
+      </div>
+    </main>
+  );
+};
+
+export default MultiStepForm;
