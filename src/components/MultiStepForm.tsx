@@ -4,6 +4,7 @@ import Button from "./ui/Button";
 import type { ErrorValues, FormValues } from "../types/types";
 import StepTwo from "./steps/StepTwo";
 import { EMAIL_REGEX, steps } from "../constants/constants";
+import StepThree from "./steps/StepThree";
 
 const MultiStepForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -63,13 +64,30 @@ const MultiStepForm = () => {
     return !nameError && !emailError && !phoneError;
   }
   
-  function handleToggle(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleToggle(e: React.ChangeEvent<HTMLInputElement>): void {
     const newValue = e.target.checked ? "yearly" : "monthly";
     setFormData({
       ...formData,
       billingPeriod: newValue,
     });
-    console.log("billingPeriod: ", newValue);
+  }
+
+  function handleChecbox(e: React.ChangeEvent<HTMLInputElement>): void {
+    const { id, checked } = e.target
+
+    if (checked) {
+      setFormData({
+        ...formData,
+        addOns: [...formData.addOns, id]
+      })
+      console.log(`Checked ${id}`)
+    } else {
+      setFormData({
+        ...formData,
+        addOns: formData.addOns.filter(item => item !== id)
+      })
+      console.log(`Unchecked ${id}`)
+    }
   }
 
   function goToNextStep() {
@@ -110,6 +128,8 @@ const MultiStepForm = () => {
             handleToggle={handleToggle}
           />
         );
+      case 3:
+      return <StepThree formData={formData} handleCheckbox={handleChecbox}/>
     }
   }
 
