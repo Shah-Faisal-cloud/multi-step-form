@@ -30,6 +30,7 @@ const StepTwo = ({ formData, handleChange, handleToggle }: StepTwoProps) => {
                 id={plan.id}
                 title={plan.title}
                 icon={plan.icon}
+                period={period}
                 price={plan.pricing[period].price}
                 perks={plan.pricing[period].perks}
                 selectedPlan={formData.plan}

@@ -6,13 +6,14 @@ interface RadioCardProps {
   id: string,
   title: string,
   icon: JSX.Element,
-  price: string,
+  period: 'monthly' | 'yearly'
+  price: number,
   perks: string
   selectedPlan: string
   setSelectedPlan: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-const RadioCard = ({ id, title, icon, price, perks, selectedPlan, setSelectedPlan }: RadioCardProps) => {
+const RadioCard = ({ id, title, icon, period, price, perks, selectedPlan, setSelectedPlan }: RadioCardProps) => {
   return (
     <label className="border border-purple-light p-4 w-full lg:min-w-25 rounded-md relative has-checked:bg-blue-50 has-checked:border-purple-dark" key={id} id={id}>
       <input type="radio" name="plan" value={id} checked={selectedPlan === id} onChange={setSelectedPlan}/>
@@ -22,7 +23,7 @@ const RadioCard = ({ id, title, icon, price, perks, selectedPlan, setSelectedPla
         </div>
         <div className="flex flex-col">
           <strong className="text-blue-950 font-bold">{ title }</strong>
-          <span className="text-grey text-sm font-medium">{ price }</span>
+          <span className="text-grey text-sm font-medium">{ `$${price}${period === "yearly" ? '/yr' : '/mo'}` }</span>
           {perks && <span className="text-blue-950 text-sm">2 months free</span>}
         </div>
       </div>

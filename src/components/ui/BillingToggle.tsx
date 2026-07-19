@@ -9,7 +9,7 @@ const BillingToggle = ({ billingPeriod, handleToggle }: BillingToggleProps) => {
     <div className="flex gap-x-4 ">
       <span className={`font-medium ${isYearly ? 'text-grey' : 'text-blue-950'}`}>Monthly</span>
       <label htmlFor="billingPeriod" className="relative inline-flex items-center cursor-pointer select-none">
-        <input type="checkbox" name="billingPeriod" id="billingPeriod" checked={billingPeriod === 'yearly'} className="sr-only peer" onChange={handleToggle}/>
+        <input type="checkbox" name="billingPeriod" id="billingPeriod" checked={billingPeriod === 'yearly'} className="sr-only" onChange={handleToggle}/>
         <div className="w-12 h-6 bg-blue-950 rounded-full relative">
           <span className={`w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-all duration-100 ease-linear ${isYearly ? 'translate-x-6' : 'translate-x-0'}`}></span>
         </div>

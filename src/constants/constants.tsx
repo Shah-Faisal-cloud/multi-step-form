@@ -29,8 +29,8 @@ export const planOptions = [
       </svg>
     ),
     pricing: {
-      monthly: { price: "$9/mo", perks: "" },
-      yearly: { price: "$90/yr", perks: "2 months free" },
+      monthly: { price: 9, perks: "" },
+      yearly: { price: 90, perks: "2 months free" },
     },
   },
   {
@@ -54,8 +54,8 @@ export const planOptions = [
       </svg>
     ),
     pricing: {
-      monthly: { price: "$12/mo", perks: "" },
-      yearly: { price: "$120/yr", perks: "2 months free" },
+      monthly: { price: 12, perks: "" },
+      yearly: { price: 120, perks: "2 months free" },
     },
   },
   {
@@ -79,8 +79,8 @@ export const planOptions = [
       </svg>
     ),
     pricing: {
-      monthly: { price: "$15/mo", perks: "" },
-      yearly: { price: "$150/yr", perks: "2 months free" },
+      monthly: { price: 15, perks: "" },
+      yearly: { price: 150, perks: "2 months free" },
     },
   },
 ];
