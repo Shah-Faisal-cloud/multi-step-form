@@ -84,3 +84,24 @@ export const planOptions = [
     },
   },
 ];
+
+export const addOnsData = [
+  {
+    id: "onlineService",
+    title: "Online service",
+    description: "Access to multiplayer games",
+    price: { monthly: 1, yearly: 10 },
+  },
+  {
+    id: "largerStorage",
+    title: "Larger storage",
+    description: "Extra 1TB of cloud save",
+    price: { monthly: 2, yearly: 20 },
+  },
+  {
+    id: "customizableProfile",
+    title: "Customizable Profile",
+    description: "Custom theme on your profile",
+    price: { monthly: 2, yearly: 20 },
+  },
+];
