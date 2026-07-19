@@ -22,7 +22,7 @@ const StepOne = ({ formData, errors, handleChange }: StepOneProps) => {
           label="Name"
           type="text"
           name="name"
-          placeholder="Shah Faisal"
+          placeholder="John Doe"
           value={formData.name}
           error={errors.name}
           onChange={handleChange}

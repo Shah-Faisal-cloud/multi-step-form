@@ -2,8 +2,8 @@ export interface FormValues {
   name: string;
   email: string;
   phone: string;
-  billingPeriod: string;
-  plan: string;
+  billingPeriod: 'monthly' | 'yearly';
+  plan: 'arcade' | 'advanced' | 'pro';
   addOns: string[];
 }
 

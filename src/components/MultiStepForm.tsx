@@ -1,16 +1,9 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import StepOne from "./steps/StepOne";
 import Button from "./ui/Button";
 import type { ErrorValues, FormValues } from "../types/types";
-
-const EMAIL_REGEX = /^[^\s@.]+@[^\s@]+\.[^\s@]+$/;
-
-const steps = [
-  { number: 1, label: "Step 1", title: "Your Info" },
-  { number: 2, label: "Step 2", title: "Select Plan" },
-  { number: 3, label: "Step 3", title: "Add-ons" },
-  { number: 4, label: "Step 4", title: "Summary" },
-];
+import StepTwo from "./steps/StepTwo";
+import { EMAIL_REGEX, steps } from "../constants/constants";
 
 const MultiStepForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -41,16 +34,14 @@ const MultiStepForm = () => {
     return "";
   }
 
-  function handleInputChange(e: React.ChangeEvent<HTMLInputElement>): void {
-    const { name, value } = e.target as HTMLInputElement & {
-      name: keyof ErrorValues;
-    };
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>): void {
+    const { name, value } = e.target;
     setFormData({
       ...formData,
       [name]: value,
     });
 
-    if (errors[name]) {
+    if (name in errors) {
       setErrors({
         ...errors,
         [name]: "",
@@ -71,6 +62,15 @@ const MultiStepForm = () => {
 
     return !nameError && !emailError && !phoneError;
   }
+  
+  function handleToggle(e: React.ChangeEvent<HTMLInputElement>) {
+    const newValue = e.target.checked ? "yearly" : "monthly";
+    setFormData({
+      ...formData,
+      billingPeriod: newValue,
+    });
+    console.log("billingPeriod: ", newValue);
+  }
 
   function goToNextStep() {
     if (currentStep === 1) {
@@ -84,19 +84,39 @@ const MultiStepForm = () => {
 
   function handleSidebarNavigation(clickedStep: number) {
     if (currentStep === 1 && clickedStep !== 1) {
-      const isValid = validateStepOne()
+      const isValid = validateStepOne();
       if (!isValid) {
         return;
       }
     }
-    setCurrentStep(clickedStep)
+    setCurrentStep(clickedStep);
+  }
+
+  function renderStep() {
+    switch (currentStep) {
+      case 1:
+        return (
+          <StepOne
+            formData={formData}
+            errors={errors}
+            handleChange={handleChange}
+          />
+        );
+      case 2:
+        return (
+          <StepTwo
+            formData={formData}
+            handleChange={handleChange}
+            handleToggle={handleToggle}
+          />
+        );
+    }
   }
 
   return (
     <main className="w-full flex flex-col gap-y-6 md:flex-row md:gap-x-4 lg:gap-x-8 md:bg-white md:max-w-175 lg:max-w-225 md:p-4 md:rounded-2xl">
       {/* 1. SIDEBAR CONTAINER */}
       <div className="w-full aspect-3/1.5 relative bg-sidebar-mobile bg-no-repeat bg-cover bg-center md:w-[30%] md:aspect-auto md:min-h-125 md:bg-sidebar-desktop md:rounded-xl">
-        {/* 2. STEPS LIST */}
         <ul className="absolute top-1/4 left-1/2 -translate-x-1/2 flex gap-x-4 md:static md:translate-x-0 md:flex-col md:gap-y-6 md:p-8">
           {steps.map((step) => (
             <li key={step.number}>
@@ -138,11 +158,7 @@ const MultiStepForm = () => {
           noValidate
         >
           <div className="flex flex-col gap-y-5 md:gap-y-8 bg-white max-md:shadow-lg px-6 py-10 lg:px-16 max-md:rounded-lg max-md:translate-y-[-16%]">
-            <StepOne
-              formData={formData}
-              errors={errors}
-              handleChange={handleInputChange}
-            />
+            {renderStep()}
           </div>
 
           {/* Bottom Action Bar */}
@@ -156,7 +172,12 @@ const MultiStepForm = () => {
               />
             )}
             {currentStep < 4 && (
-              <Button type="button" text="Continue" isColoredVariant={true} onClick={goToNextStep}/>
+              <Button
+                type="button"
+                text="Continue"
+                isColoredVariant={true}
+                onClick={goToNextStep}
+              />
             )}
             {currentStep === 4 && (
               <Button
