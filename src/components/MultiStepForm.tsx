@@ -80,13 +80,11 @@ const MultiStepForm = () => {
         ...formData,
         addOns: [...formData.addOns, id]
       })
-      console.log(`Checked ${id}`)
     } else {
       setFormData({
         ...formData,
         addOns: formData.addOns.filter(item => item !== id)
       })
-      console.log(`Unchecked ${id}`)
     }
   }
 
