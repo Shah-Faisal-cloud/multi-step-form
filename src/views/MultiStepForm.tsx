@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import StepOne from "./steps/StepOne";
-import Button from "./ui/Button";
+import StepOne from "../components/steps/StepOne";
+import Button from "../components/ui/Button";
 import type { ErrorValues, FormValues } from "../types/types";
-import StepTwo from "./steps/StepTwo";
+import StepTwo from "../components/steps/StepTwo";
 import { EMAIL_REGEX, steps } from "../constants/constants";
-import StepThree from "./steps/StepThree";
+import StepThree from "../components/steps/StepThree";
+import StepFour from "../components/steps/StepFour";
 
-const MultiStepForm = () => {
+const MultiStepForm = ({ setIsSubmitted }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormValues>({
     name: "",
@@ -63,7 +64,7 @@ const MultiStepForm = () => {
 
     return !nameError && !emailError && !phoneError;
   }
-  
+
   function handleToggle(e: React.ChangeEvent<HTMLInputElement>): void {
     const newValue = e.target.checked ? "yearly" : "monthly";
     setFormData({
@@ -73,18 +74,18 @@ const MultiStepForm = () => {
   }
 
   function handleChecbox(e: React.ChangeEvent<HTMLInputElement>): void {
-    const { id, checked } = e.target
+    const { id, checked } = e.target;
 
     if (checked) {
       setFormData({
         ...formData,
-        addOns: [...formData.addOns, id]
-      })
+        addOns: [...formData.addOns, id],
+      });
     } else {
       setFormData({
         ...formData,
-        addOns: formData.addOns.filter(item => item !== id)
-      })
+        addOns: formData.addOns.filter((item) => item !== id),
+      });
     }
   }
 
@@ -98,7 +99,7 @@ const MultiStepForm = () => {
     setCurrentStep((prev) => prev + 1);
   }
 
-  function handleSidebarNavigation(clickedStep: number) {
+  function handleNavigation(clickedStep: number) {
     if (currentStep === 1 && clickedStep !== 1) {
       const isValid = validateStepOne();
       if (!isValid) {
@@ -127,8 +128,17 @@ const MultiStepForm = () => {
           />
         );
       case 3:
-      return <StepThree formData={formData} handleCheckbox={handleChecbox}/>
+        return <StepThree formData={formData} handleCheckbox={handleChecbox} />;
+      case 4:
+        return (
+          <StepFour formData={formData} handleNavigation={handleNavigation} />
+        );
     }
+  }
+
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setIsSubmitted(true)
   }
 
   return (
@@ -141,7 +151,7 @@ const MultiStepForm = () => {
               <button
                 data-value={step.number}
                 className="flex items-center gap-x-4 cursor-pointer group text-left"
-                onClick={() => handleSidebarNavigation(step.number)}
+                onClick={() => handleNavigation(step.number)}
               >
                 <span
                   className={`font-bold size-10 border rounded-full flex justify-center items-center shrink-0 ${
@@ -173,6 +183,7 @@ const MultiStepForm = () => {
         <form
           action="#"
           className="h-full flex flex-col justify-between"
+          onSubmit={handleSubmit}
           noValidate
         >
           <div className="flex flex-col gap-y-5 md:gap-y-8 bg-white max-md:shadow-lg px-6 py-10 lg:px-16 max-md:rounded-lg max-md:translate-y-[-16%]">
