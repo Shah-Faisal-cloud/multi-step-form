@@ -7,7 +7,11 @@ import { EMAIL_REGEX, steps } from "../constants/constants";
 import StepThree from "../components/steps/StepThree";
 import StepFour from "../components/steps/StepFour";
 
-const MultiStepForm = ({ setIsSubmitted }) => {
+interface MultiStepFormProps {
+  setIsSubmitted:  React.Dispatch<React.SetStateAction<boolean>>
+}
+
+const MultiStepForm = ({ setIsSubmitted } : MultiStepFormProps) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormValues>({
     name: "",
@@ -210,7 +214,7 @@ const MultiStepForm = ({ setIsSubmitted }) => {
             )}
             {currentStep === 4 && (
               <Button
-                type="button"
+                type="submit"
                 text="Confirm"
                 isColoredVariant={true}
                 className="bg-purple-dark!"
